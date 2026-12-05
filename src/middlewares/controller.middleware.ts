@@ -2,6 +2,7 @@ import { logger } from '@/common/logger';
 import { HttpError } from '@/models/common/error.model';
 import { Input, InputDtoObject } from '@/models/common/schema.model';
 import { SuccessOutput } from '@/models/common/success.model';
+import { User } from '@/models/user.model';
 import { Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { JSONValue } from 'hono/utils/types';
@@ -35,12 +36,14 @@ export function controller<TOUTPUT extends JSONValue>(
       const body = await parseBody(c);
       const params = c.req.param();
       const queryParams = c.req.query();
-      const user = c.get('user');
+      const user = c.get('user') as User;
       if (!config?.disableLogInput) {
         logger.info({ method, path, input: { body, params, queryParams } });
       }
 
-      const output: TOUTPUT = await callback({ body, params, queryParams, user });
+      // The OpenAPI route validated the request before this handler runs.
+      const input = { body, params, queryParams, user } as Input<InputDtoObject>;
+      const output: TOUTPUT = await callback(input);
       if (!config?.disableLogOutput) {
         logger.info({ method, path, output });
       }
@@ -57,7 +60,7 @@ export function controller<TOUTPUT extends JSONValue>(
   };
 }
 
-function parseBody(c: Context): Promise<any> {
+function parseBody(c: Context): Promise<unknown> {
   const method = c.req.method;
   if (method === 'GET' || method === 'HEAD') {
     return Promise.resolve({});

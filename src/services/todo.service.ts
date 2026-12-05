@@ -1,19 +1,19 @@
-export async function getAllUserTodos(userId: string): Promise<string> {
-  return 'List Todos of user: ' + userId;
+export function getAllUserTodos(userId: string): Promise<string> {
+  return Promise.resolve('List Todos of user: ' + userId);
 }
 
-export async function getAllTodos(): Promise<string> {
-  return 'List Todos';
+export function getAllTodos(): Promise<string> {
+  return Promise.resolve('List Todos');
 }
 
-export async function getTodoById(todoId: string): Promise<string> {
-  return 'Get Todo: ' + todoId;
+export function getTodoById(todoId: string): Promise<string> {
+  return Promise.resolve('Get Todo: ' + todoId);
 }
 
-export async function deleteTodo(todoId: string): Promise<string> {
-  return 'Delete Todo: ' + todoId;
+export function deleteTodo(todoId: string): Promise<string> {
+  return Promise.resolve('Delete Todo: ' + todoId);
 }
 
-export async function updateTodo(todoId: string): Promise<string> {
-  return 'Update Todos: ' + todoId;
+export function updateTodo(todoId: string): Promise<string> {
+  return Promise.resolve('Update Todos: ' + todoId);
 }

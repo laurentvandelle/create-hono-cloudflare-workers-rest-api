@@ -4,7 +4,7 @@ import { Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
 export function errorHandler(error: Error, c: Context): Response {
-  logger.error(error as Error);
+  logger.error(error);
 
   if (error instanceof HTTPException) {
     return c.json(

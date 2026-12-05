@@ -1,8 +1,8 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { execSync } from 'child_process';
 import { writeFileSync } from 'fs';
-import { logger } from './common/logger';
-import routes from './routes';
+import { logger } from '@/common/logger';
+import routes from '@/routes';
 
 const app = new OpenAPIHono();
 
@@ -13,7 +13,7 @@ const server = Bun.serve({
   port: 3000,
 });
 
-async function fetchAndGenerate(): Promise<void> {
+function fetchAndGenerate(): void {
   try {
     logger.info('Fetching OpenAPI spec...');
     const swaggerJson = app.getOpenAPIDocument({
@@ -41,7 +41,6 @@ async function fetchAndGenerate(): Promise<void> {
   }
 }
 
-fetchAndGenerate().then(() => {
-  server.stop();
-  process.exit(0);
-});
+fetchAndGenerate();
+await server.stop();
+process.exit(0);

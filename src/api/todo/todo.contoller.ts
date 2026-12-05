@@ -4,21 +4,21 @@ import { BadRequestError } from '@/models/common/error.model';
 import { User } from '@/models/user.model';
 import { deleteTodo, getAllTodos, getAllUserTodos, getTodoById, updateTodo } from '@/services/todo.service';
 import { sign } from 'hono/jwt';
-import { CreateTodoInput, CreateTodoOutput } from './dtos/create-todo.dto';
-import { DeleteTodoInput, DeleteTodoOutput } from './dtos/delete-todo.dto';
-import { GetTodoByIdInput, GetTodoByIdOutput } from './dtos/get-todo-by-id.dto';
-import { UpdateTodoInput, UpdateTodoOutput } from './dtos/update-todo.dto';
+import { CreateTodoInput, CreateTodoOutput } from '@/api/todo/dtos/create-todo.dto';
+import { DeleteTodoInput, DeleteTodoOutput } from '@/api/todo/dtos/delete-todo.dto';
+import { GetTodoByIdInput, GetTodoByIdOutput } from '@/api/todo/dtos/get-todo-by-id.dto';
+import { UpdateTodoInput, UpdateTodoOutput } from '@/api/todo/dtos/update-todo.dto';
 
-export async function createTodoController(input: CreateTodoInput): Promise<CreateTodoOutput> {
+export function createTodoController(input: CreateTodoInput): Promise<CreateTodoOutput> {
   const { body } = input;
   logger.info({ body });
   if (Object.keys(body).length === 0) {
     throw new BadRequestError('BODY_NOT_PROVIDED');
   }
-  return body;
+  return Promise.resolve(body);
 }
 
-export async function getAllTodosController(input: any): Promise<string> {
+export async function getAllTodosController(input: { body: unknown }): Promise<string> {
   const { body } = input;
   const env = getEnv();
   logger.info({ env, body });

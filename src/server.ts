@@ -1,11 +1,11 @@
 import { swaggerUI } from '@hono/swagger-ui';
 import { OpenAPIHono } from '@hono/zod-openapi';
-import { logger } from './common/logger';
-import { errorHandler } from './middlewares/error-handler.middleware';
-import { jwtMiddleware } from './middlewares/jwt.middleware';
-import { envMiddleware } from './middlewares/validate-env.middleware';
-import { EnvVariables } from './models/common/env.model';
-import routes from './routes';
+import { logger } from '@/common/logger';
+import { errorHandler } from '@/middlewares/error-handler.middleware';
+import { jwtMiddleware } from '@/middlewares/jwt.middleware';
+import { envMiddleware } from '@/middlewares/validate-env.middleware';
+import { EnvVariables } from '@/models/common/env.model';
+import routes from '@/routes';
 
 const app = new OpenAPIHono<{ Bindings: EnvVariables }>();
 

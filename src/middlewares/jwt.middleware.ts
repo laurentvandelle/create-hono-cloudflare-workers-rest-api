@@ -1,4 +1,5 @@
 import { logger } from '@/common/logger';
+import { EnvVariables } from '@/models/common/env.model';
 import { HttpError, UnauthorizedError } from '@/models/common/error.model';
 import { Context, Next } from 'hono';
 import { HTTPException } from 'hono/http-exception';
@@ -13,7 +14,7 @@ export async function jwtMiddleware(c: Context, next: Next): Promise<any> {
     const token = authHeader.split(' ')[1];
     if (!token) throw new UnauthorizedError('TOKEN_IS_UNDEFINED');
 
-    const jwtSecret = c.env.JWT_SECRET;
+    const jwtSecret = (c.env as EnvVariables).JWT_SECRET;
     const user = await verify(token, jwtSecret);
     c.set('user', user);
     logger.info({ user });

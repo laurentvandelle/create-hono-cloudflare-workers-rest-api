@@ -4,12 +4,12 @@ import { EnvVariables, envVariablesSchema } from '@/models/common/env.model';
 import { InternalServerError } from '@/models/common/error.model';
 import { Context, Next } from 'hono';
 
-export async function envMiddleware(c: Context, next: Next): Promise<any> {
+export async function envMiddleware(c: Context<{ Bindings: EnvVariables }>, next: Next): Promise<any> {
   validateEnvVariables(c.env);
   await next();
 }
 
-function validateEnvVariables(env: EnvVariables): void {
+function validateEnvVariables(env: unknown): void {
   if (ENV_VARIABLES) return;
   const result = envVariablesSchema.safeParse(env);
   if (!result.success) {

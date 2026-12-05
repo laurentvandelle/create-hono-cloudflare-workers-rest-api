@@ -1,11 +1,11 @@
 import { controller } from '@/middlewares/controller.middleware';
 import { route } from '@/middlewares/open-api.middleware';
 import { OpenAPIHono } from '@hono/zod-openapi';
-import { createTodoInput, createTodoOutput } from './dtos/create-todo.dto';
-import { deleteTodoInput, deleteTodoOutput } from './dtos/delete-todo.dto';
-import { getTodoByIdInput, getTodoByIdOutput } from './dtos/get-todo-by-id.dto';
-import { updateTodoInput, updateTodoOutput } from './dtos/update-todo.dto';
-import { createTodoController, deleteTodoController, getAllUserTodosController, getTodoByIdController, updateTodoController } from './todo.contoller';
+import { createTodoInput, createTodoOutput } from '@/api/todo/dtos/create-todo.dto';
+import { deleteTodoInput, deleteTodoOutput } from '@/api/todo/dtos/delete-todo.dto';
+import { getTodoByIdInput, getTodoByIdOutput } from '@/api/todo/dtos/get-todo-by-id.dto';
+import { updateTodoInput, updateTodoOutput } from '@/api/todo/dtos/update-todo.dto';
+import { createTodoController, deleteTodoController, getAllUserTodosController, getTodoByIdController, updateTodoController } from '@/api/todo/todo.contoller';
 
 const todo = new OpenAPIHono();
 

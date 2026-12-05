@@ -1,4 +1,4 @@
-import { deleteTodo, getAllTodos, getAllUserTodos, getTodoById, updateTodo } from './todo.service';
+import { deleteTodo, getAllTodos, getAllUserTodos, getTodoById, updateTodo } from '@/services/todo.service';
 
 describe('Todo Service', () => {
   describe('getAllUserTodos', () => {
