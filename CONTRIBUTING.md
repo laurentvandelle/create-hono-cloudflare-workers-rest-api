@@ -76,6 +76,9 @@ bun run integration
 Ensure your code is properly formatted and linted:
 
 ```sh
+# Lint check, type check and all tests: run before opening a pull request
+bun run verify
+
 # Fix linting and formatting issues
 bun run fix
 

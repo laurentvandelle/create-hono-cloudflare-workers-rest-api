@@ -8,7 +8,7 @@ Background: `ARCHITECTURE.md` at the repository root.
 - Do not return error responses by hand. Throw a subclass of `HttpError` from `models/common/error.model.ts` (`BadRequestError`, `NotFoundError`, …) with an `UPPER_SNAKE_CASE` message.
 - Do not read `c.env` outside middlewares. Use `getEnv()` from `common/env.ts`, and add each new variable to `envVariablesSchema`.
 - Do not use `console`. Use `logger` from `common/logger.ts`.
-- Do not use relative imports across folders. Use the `@/` alias. Relative imports stay inside one resource folder.
+- Do not use relative imports, even inside one resource folder. Use the `@/` alias. `bun run lint:check` rejects them.
 
 ## Shape
 

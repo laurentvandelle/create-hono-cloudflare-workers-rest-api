@@ -12,6 +12,7 @@ The package manager is Bun. Local setup is in `README.md` and `CONTRIBUTING.md`.
 
 | Task                    | Command                |
 | ----------------------- | ---------------------- |
+| Verify before hand-back | `bun run verify`       |
 | Start local Worker      | `bun start`            |
 | All tests               | `bun run test`         |
 | Unit tests              | `bun run unit`         |
@@ -22,6 +23,9 @@ The package manager is Bun. Local setup is in `README.md` and `CONTRIBUTING.md`.
 | Lint and format, fixing | `bun run fix`          |
 | Generate OpenAPI client | `bun run genapi`       |
 | Deploy to `dev`         | `bun run deploy`       |
+
+Run `bun run verify` before handing work back. It runs the lint check, the type check, and all tests.
+Never hand back a failure: fix it, then run the command again.
 
 Do not run `deploy` or `undeploy` unless asked.
 
@@ -45,7 +49,7 @@ Do not run `deploy` or `undeploy` unless asked.
 
 ## Boundaries
 
-Imports flow `server.ts → routes.ts → api → services`, with `middlewares`, `models`, and `common` underneath. Details in `ARCHITECTURE.md`. No check command enforces this: `bun run lint:check` and `bun run type:check` are the only static checks.
+Imports flow `server.ts → routes.ts → api → services`, with `middlewares`, `models`, and `common` underneath. Details in `ARCHITECTURE.md`. `bun run lint:check` enforces the directions and the `@/` alias, through the `boundaries/dependencies` and `no-restricted-imports` rules in `eslint.config.mjs`. A new top-level folder under `src/` fails lint until it is added there as an element.
 
 ## Maintenance
 

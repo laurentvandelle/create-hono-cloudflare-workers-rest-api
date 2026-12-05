@@ -31,9 +31,9 @@ server.ts → routes.ts → api/<resource>/*.routes.ts → controller → servic
 - Controllers receive a plain `Input` object (`body`, `params`, `queryParams`, `user`) built by `controller()`. They do not touch the Hono `Context`.
 - Services take plain values and return plain values.
 - `models/` and `common/` import nothing from `api/`, `services/`, or `middlewares/`.
-- Imports across folders use the `@/` alias for `src/` (configured in `tsconfig.json` and `jest.config.json`).
+- Every import inside `src/` uses the `@/` alias for `src/`, including imports within one resource folder (configured in `tsconfig.json` and `jest.config.json`).
 
-No tool enforces these directions.
+ESLint enforces these directions and the alias (`eslint.config.mjs`, run by `bun run lint:check` and `bun run verify`). Each top-level folder of `src/` is a boundaries element, and files directly in `src/` are entry files. Only test files may import Jest.
 
 ## Runtime
 
